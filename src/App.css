@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.App {
+  text-align: center;
+}
+
+.App-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.App-header h1 {
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f2f5;
+}
+
+.question-counter {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.timer {
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 8px 15px;
+  background-color: #f8f9fa;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.question h2 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.answer-form {
+  margin-top: 20px;
+}
+
+/* تنسيقات الإدخال النصي */
+.text-input-container {
+  margin: 25px 0;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: white;
+  color: #333;
+}
+
+.answer-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.answer-input::placeholder {
+  color: #999;
+}
+
+.submit-btn,
+.restart-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.submit-btn:hover,
+.restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.results {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.results h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.results p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.results strong {
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.result-message {
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 20px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تصميم متجاوب للهواتف */
+@media (max-width: 768px) {
+  .App-header {
+    padding: 15px;
+  }
+
+  .App-header h1 {
+    font-size: 2rem;
+  }
+
+  .quiz-container {
+    padding: 20px;
+    width: 95%;
+  }
+
+  .question h2 {
+    font-size: 1.2rem;
+  }
+
+  .answer-input {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+/* التنسيقات السابقة تبقى كما هي مع إضافة هذه */
+
+.hint-text {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.score-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 25px 0;
+  width: 100%;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.score-item.correct {
+  background-color: #4caf50;
+  color: white;
+}
+
+.score-item.unanswered {
+  background-color: #ff9800;
+  color: white;
+}
+
+.score-item.total {
+  background-color: #2196f3;
+  color: white;
+  font-weight: bold;
+}
+
+.score-label {
+  font-weight: 500;
+}
+
+.score-value {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.answers-review {
+  width: 100%;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.answers-review h3 {
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.answer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  border-left: 4px solid #ddd;
+}
+
+.answer-item.correct {
+  border-left-color: #4caf50;
+  background-color: #e8f5e8;
+}
+
+.answer-item.incorrect {
+  border-left-color: #f44336;
+  background-color: #ffebee;
+}
+
+.question-text {
+  flex: 1;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.answer-status {
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-left: 15px;
+}
+
+/* باقي التنسيقات السابقة تبقى كما هي */
