@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/reacttask/static/css/main.edf41475.css",
+    "main.js": "/reacttask/static/js/main.67ac0aa3.js",
+    "static/js/488.aa0ecc1d.chunk.js": "/reacttask/static/js/488.aa0ecc1d.chunk.js",
+    "index.html": "/reacttask/index.html",
+    "main.edf41475.css.map": "/reacttask/static/css/main.edf41475.css.map",
+    "main.67ac0aa3.js.map": "/reacttask/static/js/main.67ac0aa3.js.map",
+    "488.aa0ecc1d.chunk.js.map": "/reacttask/static/js/488.aa0ecc1d.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.edf41475.css",
+    "static/js/main.67ac0aa3.js"
+  ]
+}
